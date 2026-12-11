@@ -2,7 +2,9 @@
 FROM alpine:3.24
 
 ENV OPENJDK_VERSION=11
-# renovate: datasource=custom.activemq depName=apache/activemq extractVersion=^(?<version>.*)/$
+# Tracked on Maven Central: archive.apache.org's listing page doesn't parse as
+# HTML for Renovate, so it never saw a release. ActiveMQ 6.x needs Java 17.
+# renovate: datasource=maven depName=apache-activemq packageName=org.apache.activemq:apache-activemq
 ENV ACTIVEMQ_VERSION=5.18.5
 
 # which ports...?
@@ -23,7 +25,7 @@ ENV PATH="${JAVA_HOME}/bin:${PATH}"
 RUN addgroup --system activemq \
   && adduser --system activemq activemq
 
-RUN curl --silent --fail -OL http://archive.apache.org/dist/activemq/${ACTIVEMQ_VERSION}/apache-activemq-${ACTIVEMQ_VERSION}-bin.tar.gz \
+RUN curl --silent --fail -OL https://archive.apache.org/dist/activemq/${ACTIVEMQ_VERSION}/apache-activemq-${ACTIVEMQ_VERSION}-bin.tar.gz \
   && tar -zxvf apache-activemq-${ACTIVEMQ_VERSION}-bin.tar.gz -C /opt \
   && ln -s /opt/apache-activemq-${ACTIVEMQ_VERSION} /opt/activemq \
   && sed -i 's/127.0.0.1/0.0.0.0/g' /opt/activemq/conf/jetty.xml \

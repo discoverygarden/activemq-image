@@ -3,10 +3,11 @@
   "extends": [
     "local>discoverygarden/renovate-config"
   ],
-  "customDatasources": {
-    "activemq": {
-      "defaultRegistryUrlTemplate": "https://archive.apache.org/dist/activemq/",
-      "format": "html"
+  "packageRules": [
+    {
+      "description": "ActiveMQ 6.x needs Java 17; the image installs openjdk11. Lift this together with the JDK bump.",
+      "matchPackageNames": ["org.apache.activemq:apache-activemq"],
+      "allowedVersions": "<6"
     }
-  }
+  ]
 }
