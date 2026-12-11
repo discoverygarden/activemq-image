@@ -25,7 +25,7 @@ ENV PATH="${JAVA_HOME}/bin:${PATH}"
 RUN addgroup --system activemq \
   && adduser --system activemq activemq
 
-RUN curl --silent --fail -OL http://archive.apache.org/dist/activemq/${ACTIVEMQ_VERSION}/apache-activemq-${ACTIVEMQ_VERSION}-bin.tar.gz \
+RUN curl --silent --fail -OL https://archive.apache.org/dist/activemq/${ACTIVEMQ_VERSION}/apache-activemq-${ACTIVEMQ_VERSION}-bin.tar.gz \
   && tar -zxvf apache-activemq-${ACTIVEMQ_VERSION}-bin.tar.gz -C /opt \
   && ln -s /opt/apache-activemq-${ACTIVEMQ_VERSION} /opt/activemq \
   && sed -i 's/127.0.0.1/0.0.0.0/g' /opt/activemq/conf/jetty.xml \
