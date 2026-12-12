@@ -1,5 +1,5 @@
 # https://github.com/njmittet/alpine-activemq/blob/master/Dockerfile
-FROM alpine:3.24
+FROM alpine:3.25
 
 ENV OPENJDK_VERSION=11
 # Tracked on Maven Central: archive.apache.org's listing page doesn't parse as
